@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 """
-Based of of: http://inst.eecs.berkeley.edu/~cs188/sp09/pacman.html
+Based off of: http://inst.eecs.berkeley.edu/~cs188/sp09/pacman.html
 
 Here's the intended output of this script, once you fill it in:
 
@@ -18,10 +18,16 @@ def shopSmart(orderList, fruitShops):
     orderList: List of (fruit, numPound) tuples
     fruitShops: List of FruitShops
     """
+    bestShop = None
+    lowestCost = float('inf')
 
-    # *** Your Code Here ***
+    for fruitShop in fruitShops:
+        cost = fruitShop.getPriceOfOrder(orderList)
+        if cost < lowestCost:
+            lowestCost = cost
+            bestShop = fruitShop
 
-    return None
+    return bestShop
 
 def main():
     dir1 = {

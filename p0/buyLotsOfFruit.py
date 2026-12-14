@@ -29,8 +29,16 @@ def buyLotsOfFruit(orderList):
     """
 
     # *** Your Code Here ***
+    totalCost = 0.0
 
-    return None
+    for fruit, weight in orderList:
+        if fruit in FRUIT_PRICES:
+            totalCost += FRUIT_PRICES[fruit] * weight
+        else:
+            print(f"Error: {fruit} is not available in the price list.")
+            return None
+
+    return totalCost
 
 def main():
     orderList = [
